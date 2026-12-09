@@ -1,21 +1,21 @@
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useTodos } from './hooks/useTodos';
-import { db } from './lib/db';
-import headerImage from './assets/header.jpg';
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useTodos } from "./hooks/useTodos";
+import { db } from "./lib/db";
+import headerImage from "./assets/header.jpg";
 // ... rest of imports
 
 function App() {
-  const [activeTab, setActiveTab] = useState('active');
-  const { 
-    todos, 
-    loading, 
-    error, 
-    addTodo, 
-    updateTodo, 
-    deleteTodo, 
-    archiveTodo 
-  } = useTodos(activeTab === 'archived');
+  const [activeTab, setActiveTab] = useState("active");
+  const {
+    todos,
+    loading,
+    error,
+    addTodo,
+    updateTodo,
+    deleteTodo,
+    archiveTodo,
+  } = useTodos(activeTab === "archived");
 
   useEffect(() => {
     db.init();
@@ -41,7 +41,7 @@ function App() {
         </motion.div>
 
         {error && (
-          <motion.div 
+          <motion.div
             className="error-message"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -52,19 +52,19 @@ function App() {
         )}
 
         <div className="tab-container">
-          <motion.button 
+          <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className={`tab ${activeTab === 'active' ? 'active' : ''}`}
-            onClick={() => setActiveTab('active')}
+            className={`tab ${activeTab === "active" ? "active" : ""}`}
+            onClick={() => setActiveTab("active")}
           >
             Active Tasks
           </motion.button>
-          <motion.button 
+          <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className={`tab ${activeTab === 'archived' ? 'active' : ''}`}
-            onClick={() => setActiveTab('archived')}
+            className={`tab ${activeTab === "archived" ? "active" : ""}`}
+            onClick={() => setActiveTab("archived")}
           >
             Old Tasks
           </motion.button>
