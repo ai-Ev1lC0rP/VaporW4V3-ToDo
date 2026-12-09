@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { db } from '../lib/db';
+import { useState, useEffect } from "react";
+import { db } from "../lib/db";
 
 export function useTodos(archived = false) {
   const [todos, setTodos] = useState([]);
@@ -17,7 +17,7 @@ export function useTodos(archived = false) {
       setTodos(data);
       setError(null);
     } catch (err) {
-      setError('Failed to load todos');
+      setError("Failed to load todos");
       console.error(err);
     } finally {
       setLoading(false);
@@ -29,7 +29,7 @@ export function useTodos(archived = false) {
       await db.addTodo(todo);
       await loadTodos();
     } catch (err) {
-      setError('Failed to add todo');
+      setError("Failed to add todo");
       console.error(err);
     }
   }
@@ -39,7 +39,7 @@ export function useTodos(archived = false) {
       await db.updateTodo(id, updates);
       await loadTodos();
     } catch (err) {
-      setError('Failed to update todo');
+      setError("Failed to update todo");
       console.error(err);
     }
   }
@@ -49,7 +49,7 @@ export function useTodos(archived = false) {
       await db.deleteTodo(id);
       await loadTodos();
     } catch (err) {
-      setError('Failed to delete todo');
+      setError("Failed to delete todo");
       console.error(err);
     }
   }
@@ -59,7 +59,7 @@ export function useTodos(archived = false) {
       await db.archiveTodo(id);
       await loadTodos();
     } catch (err) {
-      setError('Failed to archive todo');
+      setError("Failed to archive todo");
       console.error(err);
     }
   }
@@ -72,6 +72,6 @@ export function useTodos(archived = false) {
     updateTodo,
     deleteTodo,
     archiveTodo,
-    refresh: loadTodos
+    refresh: loadTodos,
   };
 }

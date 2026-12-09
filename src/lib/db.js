@@ -1,7 +1,7 @@
-import { createClient } from '@libsql/client';
+import { createClient } from "@libsql/client";
 
 const client = createClient({
-  url: 'file:todo.db',
+  url: "file:todo.db",
 });
 
 export async function initDB() {
@@ -32,8 +32,8 @@ export async function initDB() {
 
 export async function getTodos(archived = false) {
   const { rows } = await client.execute({
-    sql: 'SELECT * FROM todos WHERE archived = ? ORDER BY created_at DESC',
-    args: [archived]
+    sql: "SELECT * FROM todos WHERE archived = ? ORDER BY created_at DESC",
+    args: [archived],
   });
   return rows;
 }
@@ -41,32 +41,32 @@ export async function getTodos(archived = false) {
 export async function addTodo(todo) {
   await client.execute({
     sql: `INSERT INTO todos (id, text, due_date, priority) VALUES (?, ?, ?, ?)`,
-    args: [todo.id, todo.text, todo.dueDate, todo.priority]
+    args: [todo.id, todo.text, todo.dueDate, todo.priority],
   });
 }
 
 export async function updateTodo(id, updates) {
   const sets = Object.entries(updates)
     .map(([key, _]) => `${key} = ?`)
-    .join(', ');
-  
+    .join(", ");
+
   await client.execute({
     sql: `UPDATE todos SET ${sets} WHERE id = ?`,
-    args: [...Object.values(updates), id]
+    args: [...Object.values(updates), id],
   });
 }
 
 export async function deleteTodo(id) {
   await client.execute({
-    sql: 'DELETE FROM todos WHERE id = ?',
-    args: [id]
+    sql: "DELETE FROM todos WHERE id = ?",
+    args: [id],
   });
 }
 
 export async function archiveTodo(id) {
   await client.execute({
     sql: `UPDATE todos SET archived = TRUE, archived_at = CURRENT_TIMESTAMP WHERE id = ?`,
-    args: [id]
+    args: [id],
   });
 }
 
@@ -76,5 +76,5 @@ export const db = {
   addTodo,
   updateTodo,
   deleteTodo,
-  archiveTodo
+  archiveTodo,
 };
